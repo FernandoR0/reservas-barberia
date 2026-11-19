@@ -9,10 +9,10 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.js', 'resources/js/reservar.js'],
             refresh: true,
             fonts: [
-                bunny('Karla', {
+                bunny('Montserrat', {
                     weights: [400, 500, 600, 700],
                 }),
-                bunny('Bodoni Moda', {
+                bunny('Cormorant', {
                     weights: [500, 600, 700],
                     styles: ['normal', 'italic'],
                 }),

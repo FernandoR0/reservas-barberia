@@ -16,7 +16,7 @@ if (form) {
     const mensaje = (texto) => {
         zonaTurnos.innerHTML = '';
         const p = document.createElement('p');
-        p.className = 'border-l-2 border-oro/50 bg-madera p-4 text-[15px] text-humo';
+        p.className = 'border-l-2 border-acento bg-acento-suave p-4 text-[15px] text-secundario';
         p.textContent = texto;
         zonaTurnos.append(p);
     };
@@ -100,7 +100,7 @@ if (form) {
                 const label = document.createElement('label');
                 label.innerHTML = `
                     <input type="radio" name="hora" class="peer sr-only">
-                    <span class="block cursor-pointer rounded-sm border border-hueso/15 bg-madera py-3 text-center text-[15px] font-medium transition hover:border-hueso/40 peer-checked:border-oro peer-checked:bg-oro peer-checked:text-espresso peer-focus-visible:outline-2 peer-focus-visible:outline-oro"></span>`;
+                    <span class="block cursor-pointer rounded-sm border border-borde bg-tarjeta py-3 text-center text-[15px] font-medium transition hover:border-secundario peer-checked:border-primario peer-checked:bg-primario peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-acento"></span>`;
                 const input = label.querySelector('input');
                 input.value = turno.hora;
                 input.dataset.etiqueta = turno.etiqueta;
