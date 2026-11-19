@@ -1,72 +1,134 @@
-<x-layouts.publico>
-    <section class="bg-tinta text-crema">
-        <div class="mx-auto grid max-w-5xl gap-10 px-4 pb-16 pt-10 md:grid-cols-[1.2fr_1fr] md:items-center md:pb-24 md:pt-16">
-            <div>
-                <p class="mb-4 text-sm font-semibold uppercase tracking-[.2em] text-laton-claro">Barbería en {{ config('barberia.ciudad') }}</p>
-                <h1 class="font-display text-4xl font-semibold leading-[1.05] sm:text-6xl">Tu corte, a tu hora. Sin esperar turno.</h1>
-                <p class="mt-5 max-w-md text-lg text-crema/75">Elige el servicio, tu barbero y un horario libre. Reservas en menos de un minuto y te confirmamos por WhatsApp.</p>
-                <div class="mt-8 flex flex-wrap gap-3">
-                    <a href="{{ route('reservas.crear') }}" class="btn-laton px-7 text-base">Reservar ahora</a>
-                    <a href="#servicios" class="btn border border-crema/25 text-crema hover:border-crema">Ver precios</a>
+<x-layouts.publico :transparente="true">
+    @php
+        $img = fn (string $nombre) => file_exists(public_path("img/{$nombre}.webp")) ? asset("img/{$nombre}.webp") : null;
+    @endphp
+
+    {{-- Portada: el local --}}
+    <section class="relative isolate flex min-h-[min(92svh,52rem)] items-end overflow-hidden">
+        @if ($img('local'))
+            <img src="{{ $img('local') }}" alt="Interior de la barbería con sillones de cuero, espejos y luz cálida" class="absolute inset-0 -z-20 size-full object-cover" fetchpriority="high">
+        @endif
+        <div class="absolute inset-0 -z-10 bg-[linear-gradient(to_top,var(--color-espresso)_8%,rgb(28_21_17/.75)_45%,rgb(28_21_17/.35))]"></div>
+
+        <div class="mx-auto w-full max-w-6xl px-5 pb-16 pt-36 sm:px-8 sm:pb-24">
+            <p class="font-display text-lg italic text-oro-claro">Barbería clásica en {{ config('barberia.ciudad') }}</p>
+            <h1 class="mt-4 max-w-3xl font-display text-[clamp(2.75rem,8vw,6.25rem)] font-semibold leading-[.95] tracking-tight">
+                Corte a tijera, barba a navaja y toalla caliente.
+            </h1>
+            <p class="mt-6 max-w-xl text-lg leading-relaxed text-hueso/80">
+                Sin colas ni esperas. Elige a tu barbero y la hora que te acomode, y te esperamos con el sillón listo.
+            </p>
+            <div class="mt-10 flex flex-wrap gap-3">
+                <a href="{{ route('reservas.crear') }}" class="btn-oro">Reservar mi hora</a>
+                <a href="#carta" class="btn-linea">Ver servicios y precios</a>
+            </div>
+        </div>
+    </section>
+
+    {{-- La carta de servicios --}}
+    <section id="carta" class="scroll-mt-6 bg-cuero/40 px-5 py-20 sm:py-28">
+        <div class="mx-auto max-w-2xl">
+            <div class="marco-oro bg-espresso/60">
+                <div class="marco-interior px-6 py-12 sm:px-14 sm:py-16">
+                    <h2 class="text-center font-display text-4xl font-semibold sm:text-5xl">Servicios</h2>
+                    <p class="mt-3 text-center text-humo">Precios fijos en soles. Incluyen lavado y peinado.</p>
+
+                    <ul class="mt-12 space-y-8">
+                        @foreach ($servicios as $servicio)
+                            <li>
+                                <a href="{{ route('reservas.crear', ['servicio' => $servicio->id]) }}" class="group block">
+                                    <span class="carta-fila">
+                                        <span class="font-display text-xl font-semibold transition group-hover:text-oro-claro sm:text-2xl">{{ $servicio->nombre }}</span>
+                                        <span class="precio font-display text-xl text-oro sm:text-2xl">S/ {{ number_format($servicio->precio, 0) }}</span>
+                                    </span>
+                                    <span class="mt-1.5 block text-[15px] text-humo">{{ $servicio->descripcion }} {{ $servicio->duracion_minutos }} minutos.</span>
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+
+                    <div class="mt-12 text-center">
+                        <a href="{{ route('reservas.crear') }}" class="btn-oro">Reservar</a>
+                    </div>
                 </div>
             </div>
-            <dl class="grid grid-cols-3 gap-3 md:grid-cols-1">
-                @foreach ([[$barberos->count(), 'barberos'], ['Lun–Sáb', '9:00 a 20:00'], ['S/ '.number_format($servicios->min('precio'), 0), 'desde']] as [$valor, $texto])
-                    <div class="rounded-2xl border border-crema/15 p-4 md:p-5">
-                        <dt class="text-xs text-crema/60 md:text-sm">{{ $texto }}</dt>
-                        <dd class="font-display text-xl font-semibold md:text-3xl">{{ $valor }}</dd>
-                    </div>
-                @endforeach
-            </dl>
         </div>
     </section>
 
-    <section id="servicios" class="mx-auto max-w-5xl scroll-mt-4 px-4 py-14">
-        <h2 class="font-display text-3xl font-semibold">Servicios y precios</h2>
-        <p class="mt-2 text-stone-600">Precios fijos, sin sorpresas.</p>
-        <ul class="mt-8 divide-y divide-stone-200 border-y border-stone-200">
-            @foreach ($servicios as $servicio)
-                <li>
-                    <a href="{{ route('reservas.crear', ['servicio' => $servicio->id]) }}" class="group flex items-center gap-4 py-5">
-                        <div class="flex-1">
-                            <p class="font-semibold group-hover:text-laton">{{ $servicio->nombre }}</p>
-                            <p class="text-sm text-stone-600">{{ $servicio->descripcion }} · {{ $servicio->duracion_minutos }} min</p>
-                        </div>
-                        <p class="font-display text-xl font-semibold">S/ {{ number_format($servicio->precio, 0) }}</p>
-                        <span class="text-stone-400 transition group-hover:translate-x-1 group-hover:text-laton" aria-hidden="true">→</span>
-                    </a>
-                </li>
-            @endforeach
-        </ul>
-    </section>
+    {{-- El oficio --}}
+    @if ($img('navaja') || $img('fade') || $img('sillones'))
+        <section class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+            <div class="grid gap-10 md:grid-cols-[1fr_1.1fr] md:items-center">
+                <div>
+                    <h2 class="font-display text-4xl font-semibold leading-tight sm:text-5xl">El oficio, sin apuro.</h2>
+                    <p class="mt-6 max-w-md text-lg leading-relaxed text-hueso/75">
+                        Cada barba empieza con toalla caliente y termina con navaja. Cada corte se revisa con espejo
+                        antes de que te levantes del sillón. Por eso trabajamos con cita: tu tiempo es solo tuyo.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    @if ($img('navaja'))
+                        <img src="{{ $img('navaja') }}" alt="Afeitado clásico con navaja y espuma" loading="lazy" class="row-span-2 h-full w-full rounded-sm object-cover">
+                    @endif
+                    @if ($img('fade'))
+                        <img src="{{ $img('fade') }}" alt="Detalle de un degradado hecho con máquina" loading="lazy" class="aspect-square w-full rounded-sm object-cover">
+                    @endif
+                    @if ($img('sillones'))
+                        <img src="{{ $img('sillones') }}" alt="Sillones de cuero frente a los espejos del local" loading="lazy" class="aspect-square w-full rounded-sm object-cover">
+                    @endif
+                </div>
+            </div>
+        </section>
+    @endif
 
-    <section id="equipo" class="bg-crema">
-        <div class="mx-auto max-w-5xl scroll-mt-4 px-4 py-14">
-            <h2 class="font-display text-3xl font-semibold">El equipo</h2>
-            <div class="mt-8 grid gap-4 sm:grid-cols-3">
+    {{-- Barberos --}}
+    <section id="equipo" class="scroll-mt-6 border-t border-hueso/10 bg-madera/50 px-5 py-20 sm:px-8 sm:py-28">
+        <div class="mx-auto max-w-6xl">
+            <h2 class="font-display text-4xl font-semibold sm:text-5xl">Los barberos</h2>
+            <p class="mt-3 max-w-lg text-lg text-hueso/70">Elige con quién te atiendes al reservar.</p>
+
+            <div class="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-6">
                 @foreach ($barberos as $barbero)
-                    <div class="tarjeta flex items-center gap-4 p-5">
-                        <span class="grid size-14 shrink-0 place-items-center rounded-full bg-tinta font-display text-lg font-semibold text-laton-claro">{{ $barbero->iniciales() }}</span>
-                        <div>
-                            <p class="font-semibold">{{ $barbero->nombre }}</p>
-                            <p class="text-sm text-stone-600">{{ $barbero->especialidad }}</p>
-                        </div>
-                    </div>
+                    @php $foto = $img('barbero-'.\Illuminate\Support\Str::slug($barbero->nombre)); @endphp
+                    <figure>
+                        @if ($foto)
+                            <img src="{{ $foto }}" alt="Retrato de {{ $barbero->nombre }}" loading="lazy" class="aspect-[4/5] w-full rounded-sm object-cover grayscale-[35%] sepia-[15%]">
+                        @else
+                            <div class="grid aspect-[4/5] w-full place-items-center rounded-sm border border-oro/30 bg-madera font-display text-6xl italic text-oro/80">{{ $barbero->iniciales() }}</div>
+                        @endif
+                        <figcaption class="mt-4">
+                            <p class="font-display text-2xl font-semibold">{{ $barbero->nombre }}</p>
+                            <p class="text-humo">{{ $barbero->especialidad }}</p>
+                        </figcaption>
+                    </figure>
                 @endforeach
             </div>
         </div>
     </section>
 
-    <section class="mx-auto max-w-5xl px-4 py-14">
-        <h2 class="font-display text-3xl font-semibold">Cómo funciona</h2>
-        <ol class="mt-8 grid gap-6 sm:grid-cols-3">
-            @foreach (['Elige el servicio y tu barbero.', 'Escoge un horario libre del calendario.', 'Recibe tu código y confírmalo por WhatsApp.'] as $n => $paso)
-                <li class="flex gap-4">
-                    <span class="font-display text-4xl font-semibold text-laton">{{ $n + 1 }}</span>
-                    <p class="pt-2 text-stone-700">{{ $paso }}</p>
-                </li>
-            @endforeach
-        </ol>
-        <a href="{{ route('reservas.crear') }}" class="btn-primario mt-10 px-7">Reservar mi cita</a>
+    {{-- Visítanos --}}
+    <section id="visitanos" class="scroll-mt-6 px-5 py-20 sm:px-8 sm:py-28">
+        <div class="mx-auto grid max-w-6xl gap-12 md:grid-cols-2">
+            <div>
+                <h2 class="font-display text-4xl font-semibold sm:text-5xl">Visítanos</h2>
+                <dl class="mt-8 space-y-6 text-lg">
+                    <div>
+                        <dt class="text-humo">Dirección</dt>
+                        <dd class="mt-1">{{ config('barberia.direccion') }}</dd>
+                    </div>
+                    <div>
+                        <dt class="text-humo">Horario</dt>
+                        <dd class="mt-1">Lunes a sábado, de 9:00 a 13:00 y de 14:00 a 20:00</dd>
+                        <dd class="text-hueso/60">Domingo cerrado</dd>
+                    </div>
+                </dl>
+            </div>
+            <div class="flex flex-col justify-center border-t border-hueso/10 pt-12 md:border-l md:border-t-0 md:pl-12 md:pt-0">
+                <p class="font-display text-3xl leading-snug">¿Tienes una ocasión especial? Reserva con un día de anticipación y te guardamos la hora.</p>
+                <div class="mt-8">
+                    <a href="{{ route('reservas.crear') }}" class="btn-oro">Reservar mi hora</a>
+                </div>
+            </div>
+        </div>
     </section>
 </x-layouts.publico>

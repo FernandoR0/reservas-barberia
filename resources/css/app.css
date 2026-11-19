@@ -4,60 +4,84 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
-    --font-display: 'Fraunces', ui-serif, Georgia, serif;
+    --font-sans: 'Karla', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Bodoni Moda', 'Didot', ui-serif, Georgia, serif;
 
-    --color-tinta: #17140f;
-    --color-carbon: #24201a;
-    --color-crema: #f5efe4;
-    --color-papel: #fbf8f2;
-    --color-laton: #b07d2b;
-    --color-laton-claro: #d9b26a;
+    /* Barbería clásica: madera oscura, cuero oxblood, pan de oro, hueso. */
+    --color-espresso: #1c1511;
+    --color-madera: #2a201a;
+    --color-madera-claro: #3a2d24;
+    --color-cuero: #5b201d;
+    --color-oro: #c8a253;
+    --color-oro-claro: #e2c78a;
+    --color-hueso: #ebe2d2;
+    --color-humo: #9a8d7c;
+
+    /* Usados por el panel de administración. */
+    --color-tinta: #1c1511;
+    --color-carbon: #2a201a;
+    --color-crema: #ebe2d2;
+    --color-papel: #f7f3ec;
+    --color-laton: #a8843a;
+    --color-laton-claro: #e2c78a;
 }
 
 @layer base {
     html { -webkit-tap-highlight-color: transparent; }
     body { @apply bg-papel text-tinta antialiased; }
-    :focus-visible { @apply outline-2 outline-offset-2 outline-laton; }
+    :focus-visible { @apply outline-2 outline-offset-2 outline-oro; }
+    ::selection { @apply bg-oro text-espresso; }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
 }
 
+/* Botones */
 @utility btn {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition active:scale-[.98] disabled:opacity-40 disabled:pointer-events-none;
 }
+@utility btn-primario { @apply btn bg-tinta text-crema hover:bg-carbon; }
+@utility btn-laton { @apply btn bg-laton text-white hover:bg-[#8f6f2e]; }
+@utility btn-borde { @apply btn border border-stone-300 bg-white hover:border-tinta; }
+@utility btn-wsp { @apply btn bg-[#1f9d55] text-white hover:bg-[#188046]; }
 
-@utility btn-primario {
-    @apply btn bg-tinta text-crema hover:bg-carbon;
+/* Botón dorado del sitio público: rectangular, como una placa de latón. */
+@utility btn-oro {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-oro px-7 py-3.5 text-[15px] font-semibold tracking-wide text-espresso transition hover:bg-oro-claro active:translate-y-px disabled:opacity-35 disabled:pointer-events-none;
+}
+@utility btn-linea {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm border border-hueso/30 px-7 py-3.5 text-[15px] font-semibold tracking-wide text-hueso transition hover:border-oro hover:text-oro-claro;
 }
 
-@utility btn-laton {
-    @apply btn bg-laton text-white hover:bg-[#9a6c22];
-}
-
-@utility btn-borde {
-    @apply btn border border-stone-300 bg-white hover:border-tinta;
-}
-
-@utility btn-wsp {
-    @apply btn bg-[#1f9d55] text-white hover:bg-[#188046];
-}
-
+/* Formularios */
 @utility campo {
     @apply w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-base outline-none transition focus:border-laton focus:ring-2 focus:ring-laton/25;
 }
-
-@utility etiqueta {
-    @apply mb-1.5 block text-sm font-medium text-stone-700;
+@utility campo-oscuro {
+    @apply w-full rounded-sm border border-hueso/20 bg-madera px-4 py-3 text-base text-hueso placeholder:text-humo/70 outline-none transition focus:border-oro focus:ring-1 focus:ring-oro;
 }
+@utility etiqueta { @apply mb-1.5 block text-sm font-medium text-stone-700; }
+@utility tarjeta { @apply rounded-2xl border border-stone-200 bg-white; }
 
-@utility tarjeta {
-    @apply rounded-2xl border border-stone-200 bg-white;
-}
-
+/* Pasos de la reserva */
 @utility paso {
-    @apply flex items-center gap-3 font-display text-xl font-semibold;
-    & > span { @apply grid size-8 place-items-center rounded-full bg-laton font-sans text-sm font-bold text-white; }
+    @apply flex items-baseline gap-3 font-display text-2xl font-semibold text-hueso;
+    & > span { @apply font-display text-3xl italic text-oro; }
+}
+@utility opcion {
+    @apply block cursor-pointer rounded-sm border border-hueso/15 bg-madera p-4 text-hueso transition hover:border-hueso/40 has-[:checked]:border-oro has-[:checked]:bg-madera-claro has-[:checked]:ring-1 has-[:checked]:ring-oro;
 }
 
-@utility opcion {
-    @apply tarjeta block cursor-pointer p-4 transition hover:border-stone-400 has-[:checked]:border-tinta has-[:checked]:ring-2 has-[:checked]:ring-tinta;
+/* La carta de servicios: nombre ....... precio */
+@utility carta-fila {
+    @apply flex items-baseline gap-3;
+    &::after { content: ''; order: 1; flex: 1; border-bottom: 1px dotted color-mix(in oklab, var(--color-oro) 55%, transparent); transform: translateY(-.3em); }
+    & > .precio { order: 2; }
+}
+
+/* Marco de doble filete dorado */
+@utility marco-oro {
+    @apply relative border border-oro/70 p-1.5;
+    & > .marco-interior { @apply border border-oro/35; }
 }

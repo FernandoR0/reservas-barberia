@@ -3,43 +3,51 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#17140f">
-    <title>{{ isset($titulo) ? $titulo.' · ' : '' }}{{ config('barberia.nombre') }}</title>
-    <meta name="description" content="Reserva tu corte en {{ config('barberia.nombre') }}, {{ config('barberia.ciudad') }}. Elige servicio, barbero y horario en menos de un minuto.">
+    <meta name="theme-color" content="#1c1511">
+    <title>{{ isset($titulo) ? $titulo.' | ' : '' }}{{ config('barberia.nombre') }}</title>
+    <meta name="description" content="Barbería clásica en {{ config('barberia.ciudad') }}. Corte, barba con navaja y toalla caliente. Reserva tu hora en línea.">
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-dvh flex flex-col">
-    <div class="bg-laton px-4 py-1.5 text-center text-xs font-medium text-white">
-        Proyecto demostrativo · los datos son ficticios
-    </div>
+<body class="flex min-h-dvh flex-col bg-espresso text-hueso">
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-oro focus:px-4 focus:py-2 focus:text-espresso">Saltar al contenido</a>
 
-    <header class="bg-tinta text-crema">
-        <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
-            <a href="{{ route('inicio') }}" class="flex items-center gap-2.5">
-                <svg viewBox="0 0 32 32" class="size-8" aria-hidden="true">
-                    <circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="1.5" />
-                    <path d="M9 21 22 8l2 2-13 13z" fill="#d9b26a" />
-                    <path d="m11 23-2.5 2.5M22 8l2-2" stroke="currentColor" stroke-width="1.5" />
-                </svg>
-                <span class="font-display text-xl font-semibold tracking-tight">{{ config('barberia.nombre') }}</span>
+    <header @class(['z-30 w-full', 'absolute top-0' => $transparente ?? false, 'border-b border-hueso/10 bg-espresso' => ! ($transparente ?? false)])>
+        <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
+            <a href="{{ route('inicio') }}" class="group flex items-center gap-3" aria-label="{{ config('barberia.nombre') }}, inicio">
+                <span class="grid size-11 place-items-center rounded-full border border-oro/70 font-display text-xl italic text-oro transition group-hover:bg-oro group-hover:text-espresso">N</span>
+                <span class="leading-none">
+                    <span class="block font-display text-xl font-semibold tracking-wide">Navaja</span>
+                    <span class="mt-1 block text-[11px] tracking-[.18em] text-humo">Barbería desde 2019</span>
+                </span>
             </a>
-            <nav class="flex items-center gap-5 text-sm">
-                <a href="{{ route('inicio') }}#servicios" class="hidden text-crema/80 hover:text-crema sm:inline">Servicios</a>
-                <a href="{{ route('inicio') }}#equipo" class="hidden text-crema/80 hover:text-crema sm:inline">Equipo</a>
-                <a href="{{ route('reservas.crear') }}" class="rounded-full bg-laton px-4 py-2 font-semibold text-white hover:bg-[#9a6c22]">Reservar</a>
+            <nav class="flex items-center gap-7 text-[15px]">
+                <a href="{{ route('inicio') }}#carta" class="hidden text-hueso/80 hover:text-oro-claro md:inline">Servicios</a>
+                <a href="{{ route('inicio') }}#equipo" class="hidden text-hueso/80 hover:text-oro-claro md:inline">Barberos</a>
+                <a href="{{ route('inicio') }}#visitanos" class="hidden text-hueso/80 hover:text-oro-claro md:inline">Visítanos</a>
+                <a href="{{ route('reservas.crear') }}" class="rounded-sm border border-oro px-4 py-2 font-semibold text-oro transition hover:bg-oro hover:text-espresso">Reservar</a>
             </nav>
         </div>
     </header>
 
-    <main class="flex-1">
+    <main id="contenido" class="flex-1">
         {{ $slot }}
     </main>
 
-    <footer class="bg-tinta text-crema/70">
-        <div class="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-8 text-sm sm:flex-row sm:justify-between">
-            <p>{{ config('barberia.direccion') }} · Lun a sáb, 9:00 a 20:00</p>
-            <p>Demo de sistema de reservas · Laravel + MySQL</p>
+    <footer class="border-t border-hueso/10 bg-espresso text-sm text-humo">
+        <div class="mx-auto grid max-w-6xl gap-6 px-5 py-10 sm:grid-cols-3 sm:px-8">
+            <div>
+                <p class="font-display text-lg text-hueso">{{ config('barberia.nombre') }}</p>
+                <p class="mt-1">{{ config('barberia.direccion') }}</p>
+            </div>
+            <div>
+                <p class="text-hueso">Horario</p>
+                <p class="mt-1">Lunes a sábado, de 9:00 a 20:00</p>
+            </div>
+            <div class="sm:text-right">
+                <p>Proyecto demostrativo con datos ficticios.</p>
+                <p class="mt-1">Hecho con Laravel y MySQL.</p>
+            </div>
         </div>
     </footer>
 </body>

@@ -16,7 +16,7 @@ if (form) {
     const mensaje = (texto) => {
         zonaTurnos.innerHTML = '';
         const p = document.createElement('p');
-        p.className = 'rounded-xl bg-crema p-4 text-sm text-stone-600';
+        p.className = 'border-l-2 border-oro/50 bg-madera p-4 text-[15px] text-humo';
         p.textContent = texto;
         zonaTurnos.append(p);
     };
@@ -94,13 +94,13 @@ if (form) {
             }
 
             const grilla = document.createElement('div');
-            grilla.className = 'grid grid-cols-3 gap-2 sm:grid-cols-6';
+            grilla.className = 'grid grid-cols-3 gap-2 sm:grid-cols-5';
 
             for (const turno of turnos) {
                 const label = document.createElement('label');
                 label.innerHTML = `
                     <input type="radio" name="hora" class="peer sr-only">
-                    <span class="block cursor-pointer rounded-xl border border-stone-200 bg-white py-2.5 text-center text-sm font-medium transition hover:border-stone-400 peer-checked:border-tinta peer-checked:bg-tinta peer-checked:text-crema"></span>`;
+                    <span class="block cursor-pointer rounded-sm border border-hueso/15 bg-madera py-3 text-center text-[15px] font-medium transition hover:border-hueso/40 peer-checked:border-oro peer-checked:bg-oro peer-checked:text-espresso peer-focus-visible:outline-2 peer-focus-visible:outline-oro"></span>`;
                 const input = label.querySelector('input');
                 input.value = turno.hora;
                 input.dataset.etiqueta = turno.etiqueta;

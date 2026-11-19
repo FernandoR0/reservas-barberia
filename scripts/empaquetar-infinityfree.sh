@@ -47,7 +47,7 @@ MSYS_NO_PATHCONV=1 docker run --rm -v "$(ruta_docker "$APP"):/app" -w /app compo
     install --no-dev --optimize-autoloader --no-interaction --no-progress --ignore-platform-req=ext-* --quiet
 
 echo "› Copiando la parte pública"
-cp -r public/build public/robots.txt public/.htaccess "$HTDOCS/"
+cp -r public/build public/img public/robots.txt public/.htaccess "$HTDOCS/"
 cat > "$HTDOCS/index.php" <<'PHP'
 <?php
 
