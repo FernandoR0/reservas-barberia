@@ -5,7 +5,7 @@
           class="mx-auto max-w-3xl px-5 pb-44 pt-12 sm:px-8">
         @csrf
 
-        <h1 class="font-display text-4xl font-semibold sm:text-5xl">Reserva tu hora</h1>
+        <h1 class="titular text-6xl sm:text-7xl">Reserva<br>tu <span class="text-acento">hora.</span></h1>
         <p class="mt-3 text-lg text-apagado">Toma menos de un minuto. Te confirmamos por WhatsApp.</p>
 
         @if ($errors->any())
@@ -31,10 +31,10 @@
                                @checked((int) old('servicio_id', $servicioInicial) === $servicio->id)>
                         <span class="flex items-baseline justify-between gap-3">
                             <span>
-                                <span class="block font-display text-lg font-semibold">{{ $servicio->nombre }}</span>
+                                <span class="block font-display text-2xl uppercase leading-tight">{{ $servicio->nombre }}</span>
                                 <span class="block text-sm text-apagado">{{ $servicio->duracion_minutos }} minutos</span>
                             </span>
-                            <span class="font-display text-xl text-acento">S/ {{ number_format($servicio->precio, 0) }}</span>
+                            <span class="font-display text-2xl text-acento">S/ {{ number_format($servicio->precio, 0) }}</span>
                         </span>
                     </label>
                 @endforeach
@@ -55,7 +55,7 @@
                         @if ($foto)
                             <img src="{{ $foto }}" alt="" class="size-12 shrink-0 rounded-full object-cover">
                         @else
-                            <span class="grid size-12 shrink-0 place-items-center rounded-full border border-acento/50 font-display italic text-acento">{{ $barbero->iniciales() }}</span>
+                            <span class="grid size-12 shrink-0 place-items-center rounded-full bg-primario font-display text-white">{{ $barbero->iniciales() }}</span>
                         @endif
                         <span>
                             <span class="block font-semibold leading-tight">{{ $barbero->nombre }}</span>
@@ -76,9 +76,9 @@
                                data-dia="{{ $fecha->dayOfWeek }}"
                                data-etiqueta="{{ $fecha->locale('es')->translatedFormat('l j \d\e F') }}"
                                @checked(old('fecha') === $fecha->format('Y-m-d'))>
-                        <span class="flex w-16 cursor-pointer flex-col items-center rounded-sm border border-borde bg-tarjeta py-3 transition hover:border-secundario peer-checked:border-primario peer-checked:bg-primario peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-acento peer-disabled:cursor-not-allowed peer-disabled:opacity-30">
+                        <span class="flex w-16 cursor-pointer flex-col items-center border-2 border-borde bg-tarjeta py-3 transition hover:border-secundario peer-checked:border-primario peer-checked:bg-primario peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-acento peer-disabled:cursor-not-allowed peer-disabled:opacity-30">
                             <span class="text-xs">{{ $loop->first ? 'Hoy' : ucfirst($fecha->locale('es')->translatedFormat('D')) }}</span>
-                            <span class="font-display text-2xl font-semibold">{{ $fecha->day }}</span>
+                            <span class="font-display text-3xl leading-tight">{{ $fecha->day }}</span>
                             <span class="text-xs">{{ $fecha->locale('es')->translatedFormat('M') }}</span>
                         </span>
                     </label>
@@ -117,10 +117,10 @@
         <div class="fixed inset-x-0 bottom-0 z-20 border-t border-borde bg-fondo/95 backdrop-blur">
             <div class="mx-auto flex max-w-3xl items-center gap-4 px-5 py-4 sm:px-8">
                 <div class="min-w-0 flex-1">
-                    <p id="resumen" class="truncate font-display text-lg">Aún no eliges un horario</p>
+                    <p id="resumen" class="truncate font-display text-xl uppercase">Aún no eliges un horario</p>
                     <p id="resumen-detalle" class="truncate text-sm text-apagado"></p>
                 </div>
-                <button type="submit" id="btn-reservar" class="boton-dorado shrink-0" disabled>Reservar</button>
+                <button type="submit" id="btn-reservar" class="boton-rojo shrink-0" disabled>Reservar</button>
             </div>
         </div>
     </form>

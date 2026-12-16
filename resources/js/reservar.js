@@ -100,7 +100,7 @@ if (form) {
                 const label = document.createElement('label');
                 label.innerHTML = `
                     <input type="radio" name="hora" class="peer sr-only">
-                    <span class="block cursor-pointer rounded-sm border border-borde bg-tarjeta py-3 text-center text-[15px] font-medium transition hover:border-secundario peer-checked:border-primario peer-checked:bg-primario peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-acento"></span>`;
+                    <span class="block cursor-pointer border-2 border-borde bg-tarjeta py-3 text-center text-[15px] font-bold transition hover:border-secundario peer-checked:border-primario peer-checked:bg-primario peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-acento"></span>`;
                 const input = label.querySelector('input');
                 input.value = turno.hora;
                 input.dataset.etiqueta = turno.etiqueta;

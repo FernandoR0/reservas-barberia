@@ -25,7 +25,47 @@ class ReservaController extends Controller
         return view('inicio', [
             'servicios' => Servicio::activos()->orderBy('precio')->get(),
             'barberos' => Barbero::activos()->orderBy('nombre')->get(),
+            'estado' => $this->estadoDelLocal(),
         ]);
+    }
+
+    /**
+     * ¿El local está atendiendo ahora? Se calcula con los horarios reales de los
+     * barberos activos, así el aviso de la portada nunca contradice la agenda.
+     *
+     * @return array{abierto: bool, texto: string}
+     */
+    private function estadoDelLocal(): array
+    {
+        $ahora = CarbonImmutable::now();
+        $horarios = \App\Models\Horario::whereHas('barbero', fn ($q) => $q->where('activo', true))->get();
+
+        foreach (range(0, 7) as $dias) {
+            $fecha = $ahora->startOfDay()->addDays($dias);
+            $bloques = $horarios->where('dia_semana', $fecha->dayOfWeek)
+                ->map(fn ($h) => [
+                    $fecha->setTimeFromTimeString($h->hora_inicio),
+                    $fecha->setTimeFromTimeString($h->hora_fin),
+                ])
+                ->sortBy(fn ($b) => $b[0]);
+
+            foreach ($bloques as [$inicio, $fin]) {
+                if ($dias === 0 && $ahora->betweenIncluded($inicio, $fin->subMinute())) {
+                    return ['abierto' => true, 'texto' => 'Abierto ahora · hasta las '.$fin->format('g:i a')];
+                }
+                if ($inicio > $ahora) {
+                    $cuando = match (true) {
+                        $dias === 0 => 'hoy',
+                        $dias === 1 => 'mañana',
+                        default => $inicio->locale('es')->translatedFormat('l'),
+                    };
+
+                    return ['abierto' => false, 'texto' => "Cerrado · abrimos {$cuando} a las ".$inicio->format('g:i a')];
+                }
+            }
+        }
+
+        return ['abierto' => false, 'texto' => 'Cerrado por ahora'];
     }
 
     public function crear(Request $request): View
