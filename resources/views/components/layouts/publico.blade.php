@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#fafaf9">
     <title>{{ isset($titulo) ? $titulo.' | ' : '' }}{{ config('barberia.nombre') }}</title>
     <meta name="description" content="Barbería en {{ config('barberia.ciudad') }}. Corte, barba con navaja y toalla caliente. Reserva tu hora en línea.">
+    @include('partials.iconos')
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
